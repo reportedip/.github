@@ -1,52 +1,38 @@
-# ReportedIP
+# reportedIP
 
-**Open Threat Intelligence for a Safer Internet — made in Germany.**
+**Community-driven IP reputation service, made in Germany.**
 
-[reportedip.de](https://reportedip.de) · [Check an IP](https://reportedip.de) · [API & Docs](https://reportedip.de) · contact: `1@reportedip.de`
+[reportedip.com](https://reportedip.com) · [Check an IP address](https://reportedip.com/ip-check/) · [Documentation](https://reportedip.com/docs/) · `1@reportedip.com`
 
 ---
 
-ReportedIP is an open IP threat intelligence platform. It collects, scores and shares IP reputation data so sysadmins, security teams and hosting providers can block bad actors **before** they cause damage. The platform is fed by honeypot networks, automated sensors and the wider community — every report is cross-referenced, weighted and made available through a public REST API, live feed and an attack map.
+reportedIP collects reports of attacking IP addresses from WordPress sites, Linux servers and honeypots, gives each address a score from 0 to 100 and offers the result as a REST API, a blacklist and a DNS zone. Servers are located in Germany and the EU.
 
-All systems are hosted and operated in Germany, fully GDPR-compliant.
+## Repositories
 
-## What we build
+| Repository | What it is | License |
+|---|---|---|
+| [**reportedip-hive**](https://github.com/reportedip/reportedip-hive) | WordPress security plugin with 16 attack sensors, a web application firewall and two-factor login by app, passkey or email (SMS from Pro). Works without an account. | GPL-2.0-or-later |
+| [**reportedip-malware-scanner**](https://github.com/reportedip/reportedip-malware-scanner) | Malware scanner for WordPress. Checks files and database on your own server. | GPL-2.0-or-later |
+| [**honeypot-server**](https://github.com/reportedip/honeypot-server) | PHP honeypot that emulates WordPress, Drupal and Joomla. 40 analyzers send detections to the reportedIP API. | BSL 1.1 |
+| [**reportedip-blacklist**](https://github.com/reportedip/reportedip-blacklist) | Daily snapshot of the community blacklist. New addresses appear 48 hours after their first report, live data comes from the API. | CC BY 4.0 |
 
-| Repository | What it is | Stack | License |
-|---|---|---|---|
-| [**reportedip-blacklist**](https://github.com/reportedip/reportedip-blacklist) | Community-driven IP threat intelligence feed with curated and dynamic blacklists, updated daily. Plain-text, JSON, CSV and firewall-ready configs (nginx / Apache / iptables). | Shell | CC BY 4.0 |
-| [**reportedip-hive**](https://github.com/reportedip/reportedip-hive) | Community-powered WordPress security plugin — 12 attack sensors, a complete 2FA suite (TOTP, WebAuthn/FIDO2, Email, SMS), progressive blocks and opt-in herd-immunity threat sharing. | PHP | GPL-2.0-or-later |
-| [**reportedip-hive-light**](https://github.com/reportedip/reportedip-hive-light) | Lightweight WordPress brute-force login protection with optional community-powered IP reputation checks. Progressive block-duration ladder (5 min → 7 d), trusted-proxy header whitelist and a three-tab settings page — the slim sibling of Hive. | PHP | GPL-2.0-or-later |
-| [**honeypot-server**](https://github.com/reportedip/honeypot-server) | Standalone PHP honeypot that emulates WordPress, Drupal and Joomla. 36 threat analyzers feed detections directly into the ReportedIP API. | PHP | BSL 1.1 → Apache-2.0 (2030) |
+More products, including the [Linux agent](https://reportedip.com/products/linux-agent/) and the [DNSBL zone](https://reportedip.com/products/dnsbl-zone/): [reportedip.com/products](https://reportedip.com/products/)
 
 ## How it works
 
-1. **Collect** — Honeypots, network sensors and community members worldwide report suspicious IP addresses (failed logins, comment spam, XML-RPC abuse, port scanning, …).
-2. **Score** — Every report is cross-checked and fed into the reputation engine. The confidence score (0–100) factors in report volume, source diversity, threat severity, recency and whether honeypots were involved. Old reports decay over time.
-3. **Protect** — Query the API to check any IP, set up automatic blocking based on confidence thresholds, pull curated blacklists for your firewall, or use the Hive plugin to protect WordPress without writing a line of code.
+1. **Collect:** WordPress sites, servers and honeypots report addresses that attack them, sorted into [63 threat categories](https://reportedip.com/docs/api/threat-categories/).
+2. **Score:** The [confidence score](https://reportedip.com/docs/api/confidence-score/) rises with the number of reports, independent reporters, recency and severity. A report counts half as much after 30 days.
+3. **Block:** Query the [API](https://reportedip.com/docs/api/), load the [blacklist](https://reportedip.com/docs/blocking/blacklist/) into your firewall, or install [Hive](https://reportedip.com/products/wordpress-plugin/) on your WordPress site.
 
-30 distinct threat categories are tracked — from brute-force and spam to malware, DDoS, fraud, infrastructure abuse and APT activity.
+## Take part
 
-## Get involved
+- **Run a honeypot:** the [setup guide](https://reportedip.com/docs/integrations/honeypot-server/) covers installation and the API key.
+- **Your address is listed?** Use the [delisting form](https://reportedip.com/docs/support/ip-delisting/) or write to `abuse@reportedip.com`.
+- **Use our numbers:** the [threat reports](https://reportedip.com/reports/) are free to cite under CC BY 4.0.
 
-- **Run a honeypot** — every instance contributes attack data and makes everyone safer. Request a free Community Access Key at `1@reportedip.de`.
-- **Protect your WordPress site** with [Hive](https://github.com/reportedip/reportedip-hive) (full suite) or [Hive Light](https://github.com/reportedip/reportedip-hive-light) (lightweight) and feed back attacks into the network.
-- **Pull the blacklist** for your firewall, SIEM or reverse proxy from [reportedip-blacklist](https://github.com/reportedip/reportedip-blacklist).
-- **Report false positives or malicious IPs** to `abuse@reportedip.de`.
+Bug reports and pull requests are welcome in every public repository.
 
-Bug reports, feature requests and pull requests are welcome on every repository.
+## Who is behind it
 
-## Patronage & team
-
-ReportedIP runs under the patronage of **Patrick Schlesinger** ([LinkedIn](https://www.linkedin.com/in/contex/)), who initiated the project. It is built and maintained by the team at **CMS ADMINS**, a German infrastructure company with years of experience in server administration, web hosting and IT security. Development happens in the open and the platform evolves based on real feedback from the people who use it.
-
-## Privacy & compliance
-
-- 100% German infrastructure
-- Fully GDPR-compliant (Art. 6(1)(f) lawful basis documented in-product for Hive)
-- Privacy-minimal logging, anonymisation and short retention windows
-- No personal data exposed in public feeds — only IP reputation
-
----
-
-© 2025–2026 ReportedIP / Patrick Schlesinger. Code is released under the license listed in each repository.
+[Patrick Schlesinger](https://reportedip.com/patrick-schlesinger/) ([LinkedIn](https://www.linkedin.com/in/contex/)) develops reportedIP with his agency [CMS ADMINS](https://www.cms-admins.de/) in Munich.
